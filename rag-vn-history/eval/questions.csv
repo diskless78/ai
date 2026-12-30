@@ -1,0 +1,53 @@
+id,lang,question,evidence,answer
+1,vi,Vị vua đầu tiên của nhà Lý là ai?,Lý Công Uẩn lên ngôi,Lý Công Uẩn|Thái Tổ
+1,en,Who was the first king of the Ly dynasty?,Lý Công Uẩn lên ngôi,Lý Công Uẩn|Thái Tổ
+2,vi,Vị vua cuối cùng của nhà Lý là ai?,Lý Chiêu Hoàng (cuối cùng)|nhường ngôi cho chồng|Chiêu Hoàng; Tên húy,Chiêu Hoàng
+2,en,Who was the last monarch of the Ly dynasty?,Lý Chiêu Hoàng (cuối cùng)|nhường ngôi cho chồng|Chiêu Hoàng; Tên húy,Chiêu Hoàng
+3,vi,Nhà Lý dời đô về Thăng Long năm nào?,tiến hành dời đô|Dời đô về Thăng Long; 1010,1010
+3,en,In which year did the Ly dynasty move the capital to Thang Long?,tiến hành dời đô|Dời đô về Thăng Long; 1010,1010
+4,vi,Văn Miếu được xây dựng năm nào?,xây dựng nhà Văn Miếu|Văn miếu ( 1070),1070
+4,en,When was the Temple of Literature built?,xây dựng nhà Văn Miếu|Văn miếu ( 1070),1070
+5,vi,Quốc Tử Giám được lập năm nào?,lập ra Quốc Tử Giám|Quốc Tử giám ( 1076),1076
+5,en,In what year was the Imperial Academy (Quoc Tu Giam) founded?,lập ra Quốc Tử Giám|Quốc Tử giám ( 1076),1076
+6,vi,Bộ luật thành văn đầu tiên của nhà Lý tên là gì?,Hình thư,Hình thư
+6,en,What was the name of the first written law code of the Ly?,Hình thư,Hình thư
+7,vi,Tướng nào đem quân đánh sang đất Tống năm 1075?,Lý Thường Kiệt,Lý Thường Kiệt
+7,en,Which general attacked Song territory in 1075?,Lý Thường Kiệt,Lý Thường Kiệt
+8,vi,Chính sách cho binh lính thay nhau về làm ruộng gọi là gì?,ngụ binh ư nông|Ngụ binh ư nông,ngụ binh
+8,en,What was the policy of letting soldiers take turns farming called?,ngụ binh ư nông|Ngụ binh ư nông,ngụ binh
+9,vi,Vua đầu tiên của nhà Trần là ai?,Trần Thái Tông (đầu tiên)|Thái Tông (太宗); ,Trần Cảnh|Thái Tông
+9,en,Who was the first emperor of the Tran dynasty?,Trần Thái Tông (đầu tiên)|Thái Tông (太宗); ,Trần Cảnh|Thái Tông
+10,vi,Nhà Trần đánh thắng quân Mông Nguyên mấy lần?,3 lần|ba lần,3 lần|ba lần|3 times|three
+10,en,How many times did the Tran defeat the Mongol invasions?,3 lần|ba lần,3 lần|ba lần|3 times|three
+11,vi,Ai là tác giả Hịch tướng sĩ?,Hịch tướng sĩ,Trần Quốc Tuấn|Trần Hưng Đạo
+11,en,Who wrote the Proclamation to the Officers (Hich tuong si)?,Hịch tướng sĩ,Trần Quốc Tuấn|Trần Hưng Đạo
+12,vi,Ai sáng lập thiền phái Trúc Lâm?,Trúc Lâm,Nhân Tông
+12,en,Who founded the Truc Lam Zen school?,Trúc Lâm,Nhân Tông
+13,vi,Ai chiếm ngôi nhà Trần?,Hồ Quý Ly soán ngôi|Hồ Quý Ly chiếm ngôi,Hồ Quý Ly
+13,en,Who usurped the throne from the Tran dynasty?,Hồ Quý Ly soán ngôi|Hồ Quý Ly chiếm ngôi,Hồ Quý Ly
+14,vi,Vua Chiêm Thành nào nhiều lần đem quân đánh Đại Việt thời Trần?,Chế Bồng Nga,Chế Bồng Nga
+14,en,Which Champa king repeatedly attacked Dai Viet during the Tran period?,Chế Bồng Nga,Chế Bồng Nga
+15,vi,Ai là người sắp đặt để ngôi vua chuyển từ nhà Lý sang nhà Trần?,Trần Thủ Độ,Trần Thủ Độ
+15,en,Who arranged the transfer of the throne from the Ly to the Tran?,Trần Thủ Độ,Trần Thủ Độ
+16,vi,Năm 1054 nhà Lý đổi quốc hiệu thành gì?,đổi quốc hiệu|Đại Việt 大越 (1054,Đại Việt
+16,en,What new country name did the Ly adopt in 1054?,đổi quốc hiệu|Đại Việt 大越 (1054,Đại Việt
+17,vi,Vua Quang Trung đại phá quân Thanh năm nào?,Kỷ Dậu|đại phá quân Thanh,1789
+17,en,In which year did Quang Trung defeat the Qing army?,Kỷ Dậu|đại phá quân Thanh,1789
+18,vi,Vua đầu tiên của nhà Nguyễn là ai?,niên hiệu là Gia Long|Gia Long (đầu tiên),Gia Long|Nguyễn Ánh
+18,en,Who was the first emperor of the Nguyen dynasty?,niên hiệu là Gia Long|Gia Long (đầu tiên),Gia Long|Nguyễn Ánh
+19,vi,Ai là người dẹp loạn 12 sứ quân?,Đinh Bộ Lĩnh,Đinh Bộ Lĩnh|Đinh Tiên Hoàng
+19,en,Who defeated the twelve warlords?,Đinh Bộ Lĩnh,Đinh Bộ Lĩnh|Đinh Tiên Hoàng
+20,vi,Kinh đô mới của nhà Hồ ở Thanh Hóa tên là gì?,Tây Đô,Tây Đô
+20,en,What was the Ho dynasty's new capital in Thanh Hoa called?,Tây Đô,Tây Đô
+21,vi,Chiến tranh Việt Nam kết thúc ngày nào?,30 tháng 4 năm 1975,30 tháng 4|30/4|April 30|30 April
+21,en,On what date did the Vietnam War end?,30 tháng 4 năm 1975,30 tháng 4|30/4|April 30|30 April
+22,vi,Công cuộc Đổi Mới được khởi xướng tại Đại hội nào?,Đại hội VI,Đại hội VI|Đại hội 6|Sixth|6th|VI
+22,en,Which Party Congress launched the Doi Moi reforms?,Đại hội VI,Đại hội VI|Đại hội 6|Sixth|6th|VI
+23,vi,Cách nấu phở bò?,,
+23,en,How do you cook beef pho?,,
+24,vi,Đội nào vô địch World Cup 2022?,,
+24,en,Which team won the 2022 World Cup?,,
+25,vi,Làm sao để cài đặt Kubernetes?,,
+25,en,How do I install Kubernetes?,,
+26,vi,Giá vàng hôm nay là bao nhiêu?,,
+26,en,What is the gold price today?,,

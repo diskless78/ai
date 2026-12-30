@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: milvus
+  namespace: group-milvus
+  annotations:
+    konghq.com/preserve-host: "true"
+spec:
+  ingressClassName: kong
+  rules:
+    - host: milvus.sit.centralretail.com.vn
+      http:
+        paths:
+          # Milvus REST API
+          - path: /v2/vectordb
+            pathType: Prefix
+            backend:
+              service: {name: milvus, port: {number: 19530}}
+          # Attu web UI
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: milvus-attu, port: {number: 3000}}

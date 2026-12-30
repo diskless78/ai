@@ -1,0 +1,79 @@
+# Web chat. Apply with scripts/deploy.sh, which creates the two secrets first.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: history-chat
+  namespace: group-milvus
+  labels: {app: history-chat}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: history-chat}
+  template:
+    metadata:
+      labels: {app: history-chat}
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: history-chat-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: chat
+          image: harbor.centralretail.com.vn/marcus.duong/historical-chatbot:0.1.0
+          ports:
+            - containerPort: 8501
+          env:
+            - {name: MILVUS_URI, value: "http://milvus:19530"}
+            - {name: MILVUS_DB, value: history_vn}
+            - {name: MILVUS_USER, value: history_reader}
+            - {name: AI_ENDPOINT, value: "https://ai-gateway.centralretail.com.vn/v1/chat/completions"}
+            - {name: AI_MODEL, value: qwen4}
+          envFrom:
+            - secretRef: {name: history-chat}   # MILVUS_PASSWORD, AI_API_KEY, APP_PASSWORD
+          resources:
+            requests: {cpu: 500m, memory: 3Gi}
+            limits: {cpu: "4", memory: 6Gi}
+          readinessProbe:
+            httpGet: {path: /_stcore/health, port: 8501}
+            initialDelaySeconds: 10
+          livenessProbe:
+            httpGet: {path: /_stcore/health, port: 8501}
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: history-chat
+  namespace: group-milvus
+spec:
+  selector: {app: history-chat}
+  ports:
+    - {port: 8501, targetPort: 8501}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: history-chat
+  namespace: group-milvus
+  annotations:
+    konghq.com/preserve-host: "true"
+    konghq.com/protocols: "https"            # no password over plain HTTP
+    konghq.com/https-redirect-status-code: "301"
+    konghq.com/read-timeout: "300000"        # answers and websockets can be slow
+    konghq.com/write-timeout: "300000"
+spec:
+  ingressClassName: kong
+  rules:
+    - host: history-chat.sit.centralretail.com.vn
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: history-chat, port: {number: 8501}}

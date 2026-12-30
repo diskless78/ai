@@ -1,0 +1,60 @@
+# Milvus standalone for the SIT environment (learning)
+image:
+  all:
+    repository: artifact.centralretail.com.vn:8081/milvusdb/milvus
+    tag: v2.6.21
+
+cluster:
+  enabled: false
+streaming:
+  enabled: true
+
+standalone:
+  messageQueue: woodpecker
+  resources:
+    requests: {cpu: "500m", memory: 2Gi}
+    limits: {cpu: "2", memory: 8Gi}
+  persistence:
+    persistentVolumeClaim:
+      storageClass: group-trident-ontap-san-nvme-silver
+      size: 20Gi
+
+pulsarv3:
+  enabled: false
+woodpecker:
+  enabled: false
+
+etcd:
+  # The SIT cluster does not use cluster.local
+  clusterDomain: platform-sit.crv.local
+  replicaCount: 1
+  image:
+    registry: artifact.centralretail.com.vn:8081
+    repository: milvusdb/etcd
+  persistence:
+    storageClass: group-trident-ontap-san-nvme-silver
+    size: 10Gi
+
+minio:
+  mode: standalone
+  image:
+    repository: artifact.centralretail.com.vn:8081/minio/minio
+    tag: RELEASE.2025-04-08T15-41-24Z
+  persistence:
+    storageClass: group-trident-ontap-san-nvme-silver
+    size: 20Gi
+  resources:
+    requests: {cpu: 200m, memory: 1Gi}
+
+attu:
+  enabled: true
+  image:
+    repository: artifact.centralretail.com.vn:8081/zilliz/attu
+    tag: v2.5.3
+
+# Require authentication
+extraConfigFiles:
+  user.yaml: |+
+    common:
+      security:
+        authorizationEnabled: true
