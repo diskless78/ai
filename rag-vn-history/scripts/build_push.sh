@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Build the chat image on the build host and push it to Harbor.
 #
-# Usage: scripts/build_push.sh [version]      (default 0.1.0)
+# Usage: scripts/build_push.sh [version]      (default 0.2.0)
 #
 # Uses REGISTRY_USER and REGISTRY_PASSWORD from .env if set; otherwise the
 # Docker login already stored on the build host.
 set -euo pipefail
 
-VERSION="${1:-0.1.0}"
+VERSION="${1:-0.2.0}"
 BUILD_HOST="${BUILD_HOST:-adm-thanhdc@10.250.80.10}"
 REGISTRY="harbor.centralretail.com.vn"
 IMAGE="$REGISTRY/marcus.duong/historical-chatbot:$VERSION"

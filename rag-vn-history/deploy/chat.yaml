@@ -21,7 +21,7 @@ spec:
         runAsUser: 10001
       containers:
         - name: chat
-          image: harbor.centralretail.com.vn/marcus.duong/historical-chatbot:0.1.0
+          image: harbor.centralretail.com.vn/marcus.duong/historical-chatbot:0.2.0
           ports:
             - containerPort: 8501
           env:
@@ -29,9 +29,11 @@ spec:
             - {name: MILVUS_DB, value: history_vn}
             - {name: MILVUS_USER, value: history_reader}
             - {name: AI_ENDPOINT, value: "https://ai-gateway.centralretail.com.vn/v1/chat/completions"}
-            - {name: AI_MODEL, value: qwen4}
+            - {name: AI_MODEL, value: gemma-4}
+            # Match the CPU limit: torch would otherwise start one thread per node CPU
+            - {name: OMP_NUM_THREADS, value: "4"}
           envFrom:
-            - secretRef: {name: history-chat}   # MILVUS_PASSWORD, AI_API_KEY, APP_PASSWORD
+            - secretRef: {name: history-chat}   # MILVUS_PASSWORD, AI_API_KEY
           resources:
             requests: {cpu: 500m, memory: 3Gi}
             limits: {cpu: "4", memory: 6Gi}
@@ -63,7 +65,7 @@ metadata:
   namespace: group-milvus
   annotations:
     konghq.com/preserve-host: "true"
-    konghq.com/protocols: "https"            # no password over plain HTTP
+    konghq.com/protocols: "https"
     konghq.com/https-redirect-status-code: "301"
     konghq.com/read-timeout: "300000"        # answers and websockets can be slow
     konghq.com/write-timeout: "300000"

@@ -2,7 +2,6 @@
 
 Run from the project root: python -m streamlit run src/app.py
 """
-import hmac
 import logging
 
 import streamlit as st
@@ -27,22 +26,6 @@ def load_periods() -> dict[str, str]:
     return {source["title"]: source["period"] for source in sources}
 
 
-def require_login() -> None:
-    if st.session_state.get("logged_in"):
-        return
-    if not config.APP_PASSWORD:
-        st.error("APP_PASSWORD is not set, so the app stays locked.")
-        st.stop()
-    with st.form("login"):
-        password = st.text_input("Password", type="password")
-        if st.form_submit_button("Sign in"):
-            if hmac.compare_digest(password.encode(), config.APP_PASSWORD.encode()):
-                st.session_state.logged_in = True
-                st.rerun()
-            st.error("Wrong password")
-    st.stop()
-
-
 def show_sources(hits: list[dict]) -> None:
     if not hits:
         return
@@ -55,7 +38,6 @@ def show_sources(hits: list[dict]) -> None:
 def main() -> None:
     st.set_page_config(page_title="Vietnam History Chat", page_icon="📜")
     st.title("Vietnam History Chat")
-    require_login()
     load_model()
 
     periods = load_periods()

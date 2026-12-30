@@ -17,10 +17,9 @@ env_value() {
 
 MILVUS_READER_PASSWORD="$(env_value MILVUS_READER_PASSWORD)"
 AI_API_KEY="$(env_value AI_API_KEY)"
-APP_PASSWORD="$(env_value APP_PASSWORD)"
 REGISTRY_USER="$(env_value REGISTRY_USER)"
 REGISTRY_PASSWORD="$(env_value REGISTRY_PASSWORD)"
-export MILVUS_READER_PASSWORD AI_API_KEY APP_PASSWORD REGISTRY_USER REGISTRY_PASSWORD
+export MILVUS_READER_PASSWORD AI_API_KEY REGISTRY_USER REGISTRY_PASSWORD
 
 # Build the secrets in Python and pipe them in, so no value appears on a command line
 python3 -c '
@@ -32,7 +31,7 @@ def secret(name, data, kind="Opaque"):
             "metadata": {"name": name, "namespace": "group-milvus"}, "stringData": data}
 print(json.dumps({"apiVersion": "v1", "kind": "List", "items": [
     secret("history-chat", {"MILVUS_PASSWORD": env["MILVUS_READER_PASSWORD"],
-                            "AI_API_KEY": env["AI_API_KEY"], "APP_PASSWORD": env["APP_PASSWORD"]}),
+                            "AI_API_KEY": env["AI_API_KEY"]}),
     secret("history-chat-pull", {".dockerconfigjson": json.dumps({"auths": {"harbor.centralretail.com.vn": {"auth": auth}}})},
            "kubernetes.io/dockerconfigjson"),
 ]}))' | kubectl apply --server-side -f -

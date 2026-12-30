@@ -14,7 +14,7 @@ Build one step at a time. Each step ends with something you can run and check be
 | 7 | Full data | `data/sources.yaml` | All periods ingested and the evaluation run again |
 | 8 | Web chat | `src/app.py` (Streamlit) | Chat with sources works on your machine |
 | 9 | Container image | `Dockerfile`, `.dockerignore` | Image is pushed to the internal registry |
-| 10 | Deploy | `deploy/chat.yaml` | The chat opens at its domain and asks for a password |
+| 10 | Deploy | `deploy/chat.yaml` | The chat opens at its domain  |
 
 ## Step notes
 
@@ -33,7 +33,7 @@ Build one step at a time. Each step ends with something you can run and check be
 - Drop reference sections and "Thế phả" (family trees turn into noise as text). Never split a table row.
 
 **5. Answer**
-- Check first that the gateway accepts a simple request with model `qwen4`.
+- Check first that the gateway accepts a simple request with model `gemma-4`.
 
 ## Web chat deployment (steps 8-10)
 
@@ -46,7 +46,7 @@ Build one step at a time. Each step ends with something you can run and check be
 | DNS record | CNAME to `platform-sit.pdc.crv.local` |
 | Milvus address | `http://milvus.group-milvus.svc.platform-sit.crv.local:19530` |
 | Milvus user | A read-only user for the chat pod |
-| Login | Password checked by the app, stored in the Secret; use HTTPS |
+| Login | None (internal testing); HTTPS only |
 | Memory | Request about 4 GiB, because `bge-m3` runs inside the pod (CPU) |
 
 Image (step 9):

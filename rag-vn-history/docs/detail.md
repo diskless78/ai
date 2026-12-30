@@ -22,7 +22,7 @@ Mục ngắn thì giữ nguyên thành một đoạn. Các con số chỉ là đ
 | Cắt đoạn | Code Python (`chunking.py`), mượn tokenizer của `bge-m3` để đếm token | Không |
 | Tạo vector | `BAAI/bge-m3` (`embedding.py`) | Có, model embedding |
 | Lưu và tìm vector | Milvus | Không, là database |
-| Viết câu trả lời | `qwen4` | Có, LLM |
+| Viết câu trả lời | `gemma-4` | Có, LLM |
 
 ## Các bước
 
@@ -47,7 +47,7 @@ Mục ngắn thì giữ nguyên thành một đoạn. Các con số chỉ là đ
 - **Kiểm tra:** 5 câu thử, đoạn đúng có nằm trong kết quả không.
 
 ### Bước 5: Nối LLM
-- **Làm:** ghép 5 đoạn và câu hỏi vào prompt, gửi `qwen4`.
+- **Làm:** ghép 5 đoạn và câu hỏi vào prompt, gửi `gemma-4`.
 - **Kiểm tra:** trả lời có ghi nguồn, hỏi ngoài phạm vi thì nói không tìm thấy.
 
 ### Bước 6: Đo chất lượng
@@ -63,7 +63,7 @@ Mục ngắn thì giữ nguyên thành một đoạn. Các con số chỉ là đ
 - **Kiểm tra:** điểm có giảm khi dữ liệu nhiều hơn không.
 
 ### Bước 8: Web chat
-- **Làm:** giao diện Streamlit có ô nhập câu hỏi, câu trả lời, link nguồn, mật khẩu đăng nhập.
+- **Làm:** giao diện Streamlit có ô nhập câu hỏi, câu trả lời, link nguồn.
 - **Kết quả:** chat được trên máy của bạn.
 
 ### Bước 9: Build image
@@ -73,4 +73,4 @@ Mục ngắn thì giữ nguyên thành một đoạn. Các con số chỉ là đ
 ### Bước 10: Deploy
 - **Làm:** viết `chat.yaml`, deploy vào namespace `group-milvus`, tạo ingress.
 - **Cần chuẩn bị:** bản ghi DNS.
-- **Kết quả:** mở domain, đăng nhập, chat được.
+- **Kết quả:** mở domain, chat được.

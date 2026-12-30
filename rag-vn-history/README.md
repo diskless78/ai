@@ -2,12 +2,12 @@
 
 A learning project: a chatbot that answers questions about Vietnamese history, using Vietnamese Wikipedia articles as its source and citing them.
 
-**Status:** steps 0-10 done (15 articles); results in eval/results.md, 2-article baseline in eval/results-2-articles.md. Search is hybrid with 10 chunks (eval/results-search.md). The web chat is deployed to k8s-sit at https://history-chat.sit.centralretail.com.vn.
+**Status:** steps 0-10 done (15 articles); results in eval/results.md, 2-article baseline in eval/results-2-articles.md. Search is hybrid with 10 chunks (eval/results-search.md). The web chat is deployed to k8s-sit at https://history-chat.sit.centralretail.com.vn. It has no login (internal testing only).
 
 ## How it works
 
 1. **Ingest:** download articles → split into chunks → embed with `bge-m3` → store in Milvus.
-2. **Ask:** embed the question → find the nearest chunks → send them to `qwen4` → answer with sources.
+2. **Ask:** embed the question → find the nearest chunks → send them to `gemma-4` → answer with sources.
 
 Full details: [docs/flow.md](docs/flow.md). Build order: [docs/plan.md](docs/plan.md). Step details (Vietnamese): [docs/detail.md](docs/detail.md).
 
@@ -18,7 +18,7 @@ Full details: [docs/flow.md](docs/flow.md). Build order: [docs/plan.md](docs/pla
 | Language | Python |
 | Embedding model | `BAAI/bge-m3`, runs locally (about 2 GB download) |
 | Vector database | Milvus 2.6 standalone on k8s-sit, namespace `group-milvus` |
-| LLM | `qwen4` through the internal AI gateway |
+| LLM | `gemma-4` through the internal AI gateway |
 | Data | Vietnamese Wikipedia (CC BY-SA, keep the source link) |
 
 ## Requirements
@@ -43,7 +43,7 @@ cp .env.example .env     # then fill in the values
 | `MILVUS_USER` | `history_app` (not root) |
 | `MILVUS_PASSWORD` | Milvus password |
 | `AI_ENDPOINT` | Chat completions URL |
-| `AI_MODEL` | `qwen4` |
+| `AI_MODEL` | `gemma-4` |
 | `AI_API_KEY` | Gateway API key |
 
 Never commit `.env`.
@@ -59,13 +59,13 @@ python -m src.download                      # fetch articles into data/raw
 python -m src.ingest                        # chunk, embed, load into Milvus
 python -m src.ask "Ai dời đô về Thăng Long?"
 python -m eval.evaluate                     # compare embedding models
-python -m streamlit run src/app.py          # web chat, password is APP_PASSWORD                     # measure quality
+python -m streamlit run src/app.py          # web chat                     # measure quality
 ```
 
 ## Deploy
 
 ```bash
-scripts/build_push.sh 0.1.0    # build on the build host, push to Harbor
+scripts/build_push.sh 0.2.0    # build on the build host, push to Harbor
 scripts/deploy.sh              # create secrets from .env and apply deploy/chat.yaml
 ```
 

@@ -19,7 +19,7 @@ from src.llm import generate, session
 EVAL_DIR = Path(__file__).parent
 TOP_K = 5
 QWEN_INSTRUCTION = "Instruct: Given a question, retrieve passages that answer it\nQuery: "
-REFUSALS = ("khong tim thay", "khong co thong tin", "could not find", "couldn't find", "cannot find",
+REFUSALS = ("khong tim thay", "khong the tim thay", "khong co thong tin", "could not find", "couldn't find", "cannot find",
             "not found", "do not contain", "does not contain", "don't contain")
 
 

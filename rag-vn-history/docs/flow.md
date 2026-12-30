@@ -18,7 +18,7 @@ flowchart LR
     end
     E1 --> M[(Milvus)]
     subgraph B[B. Ask]
-        Q[Question] --> E2[bge-m3] --> S[Top 5 search] --> P[Build prompt] --> L[qwen4] --> T[Answer + sources]
+        Q[Question] --> E2[bge-m3] --> S[Top 5 search] --> P[Build prompt] --> L[gemma-4] --> T[Answer + sources]
     end
     E2 -.same model.- E1
     M --> S
@@ -32,7 +32,7 @@ The source documents are Vietnamese Wikipedia articles, so the stored text stays
 |---|---|---|
 | `bge-m3` | Turns text into a vector of 1024 numbers | Your machine |
 | Milvus | Stores vectors and finds the nearest ones | k8s-sit, namespace `group-milvus` |
-| `qwen4` | Writes the answer | Internal AI gateway |
+| `gemma-4` | Writes the answer | Internal AI gateway |
 | Attu | Browses the data in Milvus | `https://milvus.sit.centralretail.com.vn` |
 
 **What is a vector:** a list of numbers that represents the meaning of a text. Texts with similar meaning have vectors close to each other, so a question can match a passage that uses different words.
@@ -96,7 +96,7 @@ sequenceDiagram
     participant App as ask.py
     participant E as bge-m3
     participant M as Milvus
-    participant L as qwen4
+    participant L as gemma-4
     U->>App: "Ai dời đô về Thăng Long?"
     App->>E: question
     E-->>App: 1024-number vector
@@ -154,7 +154,7 @@ QUESTION: Ai dời đô về Thăng Long?
 ```
 
 ### B5. Call the LLM
-`POST` to the gateway's `/v1/chat/completions` with model `qwen4`. Use a low `temperature` (about 0.1) to reduce made-up answers.
+`POST` to the gateway's `/v1/chat/completions` with model `gemma-4`. Use a low `temperature` (about 0.1) to reduce made-up answers.
 
 ### B6. Return the result
 Print the answer with a list of `[n] → article, section, URL` so you can check it.
@@ -203,7 +203,7 @@ MILVUS_DB=history_vn
 MILVUS_USER=history_app
 MILVUS_PASSWORD=
 AI_ENDPOINT=
-AI_MODEL=qwen4
+AI_MODEL=gemma-4
 AI_API_KEY=
 ```
 
